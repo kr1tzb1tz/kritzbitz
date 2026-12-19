@@ -94,7 +94,7 @@ export default function Contact() {
                     autoComplete="name"
                     value={formData.name}
                     onChange={handleInputChange}
-                    placeholder="John Doe"
+                    placeholder="Bruce Wayne"
                     aria-invalid={Boolean(errors.name)}
                     className="slate-input"
                   />
@@ -117,7 +117,7 @@ export default function Contact() {
                     autoComplete="email"
                     value={formData.email}
                     onChange={handleInputChange}
-                    placeholder="john@example.com"
+                    placeholder="bruce@example.com"
                     aria-invalid={Boolean(errors.email)}
                     className="slate-input"
                   />
@@ -163,7 +163,7 @@ export default function Contact() {
                   rows={4}
                   value={formData.message}
                   onChange={handleInputChange}
-                  placeholder="Tell me a bit about what you're working on or need help with..."
+                  placeholder="Tell me a bit about what you're working on or need help with"
                   aria-invalid={Boolean(errors.message)}
                   className="slate-input resize-y"
                 />
