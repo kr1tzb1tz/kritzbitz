@@ -1,67 +1,106 @@
-"use client"
-import { useState, useEffect, useRef } from "react";
+"use client";
+
+import { useState } from "react";
+import BinaryLogo from "./BinaryLogo";
+
+const LOGO_MODES = [
+  { id: "wave", label: "wave", hint: "Move cursor or click logo to ripple" },
+  { id: "fly-in", label: "fly-in", hint: "Click logo or mode to replay converge" },
+  { id: "matrix", label: "matrix", hint: "Click logo or mode to replay rain" },
+  { id: "explode", label: "explode", hint: "Click anywhere on logo to detonate" },
+  { id: "bounce", label: "bounce", hint: "Click logo or mode to replay bounce" },
+  { id: "loading", label: "loading", hint: "Continuous loading wave state" },
+];
 
 export default function Hero() {
-  const [videoError, setVideoError] = useState(false);
-  const videoRef = useRef(null);
+  const [logoMode, setLogoMode] = useState("wave");
+  const [replayKey, setReplayKey] = useState(0);
 
-  // Ensure video plays on mount (fixes client-side navigation issue)
-  useEffect(() => {
-    const video = videoRef.current;
-    if (video) {
-      // Just play - don't reload
-      video.play().catch((err) => {
-        console.log('Video autoplay prevented:', err);
-      });
-    }
-  }, []);
+  const activeMeta =
+    LOGO_MODES.find((m) => m.id === logoMode) || LOGO_MODES[0];
 
-  const handleVideoError = () => {
-    console.log('Video failed to load');
-    setVideoError(true);
-  };
-
-  const handleVideoLoad = () => {
-    console.log('Video loaded successfully - 13.4MB binary.mov');
-    setVideoError(false)
+  const handleModeChange = (nextMode) => {
+    setLogoMode(nextMode);
+    setReplayKey((k) => k + 1);
   };
 
   return (
-    <>
-      {/* Hero Section */}
-      <section id="top" className="parallax-hero relative overflow-hidden">
-        {/* Video Background */}
-        <video
-          ref={videoRef}
-          autoPlay
-          loop
-          muted
-          playsInline
-          className="absolute inset-0 w-full h-full object-cover z-0"
-          onError={handleVideoError}
-          onLoadedData={handleVideoLoad}
-          preload="auto"
-        >
-          <source src="/binary.mov" type="video/quicktime" />
-          <source src="/binary.mov" type="video/mp4" />
-          Your browser does not support the video tag.
-        </video>
-        
-        {/* Video overlay for better text readability */}
-        <div className="absolute inset-0 bg-black/50 z-10"></div>
-        
-        {/* Hero Content */}
-        <div className="parallax-content relative z-20">
-          {/* Logo */}
-          <div className="logo-container flex justify-center">
-            <img 
-              src="/dankey-kb.svg" 
-              alt="KritzBitz Logo" 
-              className="hero-logo w-auto h-auto drop-shadow-2xl object-contain"
-            />
-          </div>
+    <section
+      id="top"
+      className="relative flex min-h-[calc(100svh-4rem)] flex-col justify-between overflow-hidden"
+    >
+      {/* Subtle architectural dot grid + restrained top slate-emerald ambient wash */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 slate-grid opacity-60 [mask-image:radial-gradient(ellipse_70%_60%_at_50%_40%,#000_25%,transparent_100%)]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-40 left-1/2 h-[420px] w-[720px] -translate-x-1/2 rounded-full bg-emerald-500/[0.06] blur-3xl"
+      />
+
+      {/* Main Hero Content */}
+      <div className="relative z-10 mx-auto flex w-full max-w-5xl flex-1 flex-col items-start justify-center px-6 py-24 sm:py-32">
+        {/* Dynamic Binary Wordmark */}
+        <div className="w-full max-w-3xl">
+          <BinaryLogo
+            mode={logoMode}
+            replayKey={replayKey}
+            color="#f8fafc"
+            accentColor="#34d399"
+            className="w-full"
+          />
         </div>
-      </section>
-    </>
+
+        <p className="mt-10 max-w-xl text-base leading-relaxed text-slate-400 sm:text-lg">
+          Software, security, and custom technical solutions.
+        </p>
+
+        <div className="mt-10 flex flex-wrap items-center gap-4">
+          <a
+            href="#contact"
+            className="inline-flex items-center gap-2 rounded-lg bg-slate-100 px-5 py-2.5 text-sm font-medium text-slate-950 transition-colors hover:bg-emerald-300"
+          >
+            Send a message
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+          <a
+            href="#work"
+            className="inline-flex items-center gap-2 rounded-lg border border-slate-800 bg-slate-900/50 px-5 py-2.5 text-sm font-medium text-slate-300 transition-colors hover:border-slate-700 hover:text-white"
+          >
+            Recent work
+          </a>
+        </div>
+      </div>
+
+      {/* Subtle binary logo mode bar */}
+      <div className="relative z-10 mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-3 border-t border-slate-800/50 px-6 py-4 text-[11px] font-mono text-slate-500">
+        <span className="hidden sm:inline">{activeMeta.hint}</span>
+        <div
+          className="flex flex-wrap items-center gap-1"
+          role="group"
+          aria-label="Logo animation mode"
+        >
+          <span className="mr-1 text-slate-600">mode:</span>
+          {LOGO_MODES.map((m) => {
+            const active = logoMode === m.id;
+            return (
+              <button
+                key={m.id}
+                type="button"
+                onClick={() => handleModeChange(m.id)}
+                className={`rounded px-2 py-0.5 transition-colors ${
+                  active
+                    ? "bg-emerald-500/15 text-emerald-300"
+                    : "text-slate-500 hover:text-slate-300"
+                }`}
+              >
+                {m.label}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+    </section>
   );
-} 
+}

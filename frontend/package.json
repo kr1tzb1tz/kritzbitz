@@ -6,15 +6,13 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "eslint .",
+    "logos": "node scripts/generate-logos.mjs"
   },
   "dependencies": {
-    "@tsparticles/engine": "^3.9.1",
     "next": "16.0.8",
     "react": "^19.2.1",
-    "react-dom": "^19.2.1",
-    "react-scroll-parallax": "^3.5.0",
-    "three": "^0.181.2"
+    "react-dom": "^19.2.1"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3.3.3",

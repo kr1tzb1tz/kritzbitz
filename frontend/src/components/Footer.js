@@ -1,66 +1,27 @@
-"use client"
-import { useState } from "react";
-import { useRouter, usePathname } from "next/navigation";
+import Link from "next/link";
+import BinaryLogo from "./BinaryLogo";
 
 export default function Footer() {
-  // Initialize with current year directly (no need for useEffect)
-  const [currentYear] = useState(() => new Date().getFullYear());
-  const router = useRouter();
-  const pathname = usePathname();
-
-  const scrollToTop = () => {
-    if (pathname === '/') {
-      // On home page, scroll to top section
-      const element = document.getElementById('top');
-      if (element) {
-        element.scrollIntoView({ 
-          behavior: 'smooth',
-          block: 'start'
-        });
-      } else {
-        // Fallback to window scroll
-        window.scrollTo({
-          top: 0,
-          behavior: 'smooth'
-        });
-      }
-    } else {
-      // On other pages, navigate to home page
-      router.push('/#top');
-    }
-  };
-
   return (
-    <footer className="bg-black py-16 border-t border-gray-800">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Main Footer Content */}
-        <div className="text-center mb-12">
-          <div className="flex justify-center items-center mb-6">
-            <img 
-              src="/dankey-kb.svg" 
-              alt="KritzBitz Logo" 
-              onClick={scrollToTop}
-              className="cursor-pointer hover:opacity-80 transition-opacity"
-              style={{ 
-                height: '200px', 
-                width: 'auto' 
-              }} 
-            />
-          </div>
-          <p className="text-gray-400 mb-6 max-w-md mx-auto leading-relaxed">
-            Flawless Websites, Zero Hassle - So You Can Stay Focused on What Matters
-          </p>
-        </div>
+    <footer className="border-t border-slate-800/70 py-10">
+      <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-4 px-6 sm:flex-row">
+        <Link
+          href="/#top"
+          aria-label="Back to top"
+          className="inline-flex items-center opacity-75 transition-opacity hover:opacity-100"
+        >
+          <BinaryLogo
+            mode="static"
+            color="#e2e8f0"
+            accentColor="#34d399"
+            className="h-4 w-auto"
+          />
+        </Link>
 
-        {/* Bottom Bar */}
-        <div className="border-t border-gray-800 pt-8">
-          <div className="text-center">
-            <p className="text-gray-400 text-sm">
-              © {currentYear} Kritz Bitz. All rights reserved.
-            </p>
-          </div>
-        </div>
+        <p className="font-mono text-xs text-slate-500">
+          &copy; 2026 Kritz Bitz LLC
+        </p>
       </div>
     </footer>
   );
-} 
+}

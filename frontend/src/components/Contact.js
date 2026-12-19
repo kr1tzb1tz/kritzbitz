@@ -1,233 +1,215 @@
-"use client"
+"use client";
+
 import { useState } from "react";
 import { postInquiry } from "@/lib/api";
+import BinaryLogo from "./BinaryLogo";
+
+const EMPTY_FORM = {
+  name: "",
+  email: "",
+  phone: "",
+  message: "",
+};
 
 export default function Contact() {
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    phone: '',
-    message: ''
-  });
-  const [detail, setDetail] = useState('');
+  const [formData, setFormData] = useState(EMPTY_FORM);
+  const [detail, setDetail] = useState("");
   const [success, setSuccess] = useState(false);
-  const [errors, setErrors] = useState({
-    name: '',
-    email: '',
-    phone: '',
-    message: ''
-  });
+  const [errors, setErrors] = useState(EMPTY_FORM);
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
-    setFormData(prev => ({
-      ...prev,
-      [name]: value
-    }));
+    setFormData((prev) => ({ ...prev, [name]: value }));
     if (errors[name]) {
-      setErrors(prev => ({
-        ...prev,
-        [name]: ''
-      }));
+      setErrors((prev) => ({ ...prev, [name]: "" }));
     }
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setIsSubmitting(true);
+    setDetail("");
+
     try {
       const res = await postInquiry(formData);
       if (res.success) {
         setSuccess(true);
-        setErrors({ name: '', email: '', phone: '', message: '' });
-        setFormData({ name: '', email: '', phone: '', message: '' });
-        window.location.href = '/thankyou';
+        setErrors(EMPTY_FORM);
+        setFormData(EMPTY_FORM);
+        window.location.href = "/thankyou";
       } else {
         setSuccess(false);
-        setErrors(res.data || { name: '', email: '', phone: '', message: '' });
+        setErrors(res.data || EMPTY_FORM);
       }
-      setDetail(res.detail || '');
+      setDetail(res.detail || "");
     } catch (err) {
       setSuccess(false);
-      const status = err?.status ? ` (Error ${err.status})` : '';
+      const status = err?.status ? ` (Error ${err.status})` : "";
       setDetail(`Unable to send message${status}. Please try again.`);
-      setErrors({ name: '', email: '', phone: '', message: '' });
+      setErrors(EMPTY_FORM);
+    } finally {
+      setIsSubmitting(false);
     }
-    setIsSubmitting(false);
   };
 
   return (
-    <>
-      <hr className="section-divider" />
-      
-      <section id="contact" className="contact-section py-24 relative overflow-hidden">
-        {/* Dynamic Background */}
-        <div className="absolute inset-0 z-0">
-          {/* Teal to secondary gradient layers */}
-          <div className="absolute inset-0 opacity-90">
-            <div className="absolute inset-0 bg-gradient-to-br from-[var(--teal)]/40 via-[var(--teal)]/25 to-[var(--secondary)]/35"></div>
-            <div className="absolute inset-0 bg-gradient-to-br from-[var(--teal)]/35 via-[var(--secondary)]/20 to-[var(--secondary)]/30" style={{
-              animation: 'gradientShift 12s ease-in-out infinite'
-            }}></div>
-            <div className="absolute inset-0 bg-gradient-to-br from-[var(--teal)]/30 via-[var(--secondary)]/25 to-[var(--secondary)]/25" style={{
-              animation: 'gradientShift 16s ease-in-out infinite reverse'
-            }}></div>
-          </div>
-          
-          {/* CSS variable floating orbs */}
-          <div className="absolute top-1/4 left-1/4 w-48 h-48 rounded-full bg-[var(--teal)]/25 blur-3xl animate-professionalFloat"></div>
-          <div className="absolute top-3/4 right-1/4 w-36 h-36 rounded-full bg-[var(--secondary)]/20 blur-3xl animate-professionalFloat-delayed"></div>
-          <div className="absolute bottom-1/4 left-1/3 w-44 h-44 rounded-full bg-[var(--teal)]/18 blur-3xl animate-professionalFloat-slow"></div>
-          <div className="absolute top-1/2 right-1/3 w-32 h-32 rounded-full bg-[var(--secondary)]/15 blur-2xl animate-professionalFloat"></div>
-          <div className="absolute top-1/3 left-1/2 w-28 h-28 rounded-full bg-[var(--teal)]/12 blur-2xl animate-professionalFloat-delayed"></div>
-          <div className="absolute bottom-1/3 right-1/2 w-24 h-24 rounded-full bg-[var(--secondary)]/10 blur-xl animate-professionalFloat-slow"></div>
-          
-          {/* Additional accent and primary orbs */}
-          <div className="absolute top-1/6 left-1/6 w-40 h-40 rounded-full bg-[var(--accent)]/20 blur-3xl animate-professionalFloat-slow"></div>
-          <div className="absolute top-2/3 right-1/6 w-52 h-52 rounded-full bg-[var(--primary)]/18 blur-3xl animate-professionalFloat"></div>
-          <div className="absolute bottom-1/6 left-2/3 w-36 h-36 rounded-full bg-[var(--accent)]/15 blur-2xl animate-professionalFloat-delayed"></div>
-          <div className="absolute top-1/2 left-1/6 w-44 h-44 rounded-full bg-[var(--primary)]/12 blur-2xl animate-professionalFloat-slow"></div>
-          <div className="absolute bottom-2/3 right-1/3 w-32 h-32 rounded-full bg-[var(--accent)]/10 blur-xl animate-professionalFloat"></div>
-          
-          {/* More visible orbs */}
-          <div className="absolute top-1/5 right-1/5 w-60 h-60 rounded-full bg-[var(--primary)]/15 blur-3xl animate-professionalFloat-delayed"></div>
-          <div className="absolute bottom-1/5 left-1/5 w-56 h-56 rounded-full bg-[var(--accent)]/18 blur-3xl animate-professionalFloat-slow"></div>
-          <div className="absolute top-3/5 left-1/4 w-38 h-38 rounded-full bg-[var(--teal)]/20 blur-2xl animate-professionalFloat"></div>
-          <div className="absolute bottom-3/5 right-1/4 w-42 h-42 rounded-full bg-[var(--secondary)]/16 blur-2xl animate-professionalFloat-delayed"></div>
-          <div className="absolute top-1/4 right-1/2 w-34 h-34 rounded-full bg-[var(--primary)]/14 blur-xl animate-professionalFloat-slow"></div>
-          <div className="absolute bottom-1/4 left-1/2 w-46 h-46 rounded-full bg-[var(--accent)]/12 blur-xl animate-professionalFloat"></div>
-          
-          {/* CSS variable accent particles */}
-          <div className="absolute top-1/6 right-1/3 w-3 h-3 rounded-full bg-[var(--teal)] animate-pulse-professional"></div>
-          <div className="absolute top-2/3 left-1/6 w-2 h-2 rounded-full bg-[var(--secondary)] animate-pulse-professional-delayed"></div>
-          <div className="absolute bottom-1/6 right-1/6 w-2 h-2 rounded-full bg-[var(--teal)] animate-pulse-professional-slow"></div>
-          <div className="absolute top-1/2 left-1/6 w-3 h-3 rounded-full bg-[var(--secondary)] animate-pulse-professional"></div>
-          
-          {/* CSS variable light streaks */}
-          <div className="absolute inset-0 opacity-15">
-            <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-[var(--teal)]/60 to-transparent animate-professionalStreak"></div>
-            <div className="absolute top-1/3 left-0 w-full h-px bg-gradient-to-r from-transparent via-[var(--secondary)]/50 to-transparent animate-professionalStreak-delayed"></div>
-            <div className="absolute top-2/3 left-0 w-full h-px bg-gradient-to-r from-transparent via-[var(--teal)]/40 to-transparent animate-professionalStreak-slow"></div>
-            <div className="absolute bottom-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-[var(--secondary)]/50 to-transparent animate-professionalStreak"></div>
-          </div>
-          
-          {/* CSS variable scanning lines */}
-          <div className="absolute inset-0 opacity-10">
-            <div className="absolute top-1/4 left-0 w-full h-px bg-gradient-to-r from-transparent via-[var(--teal)]/30 to-transparent animate-professionalScan"></div>
-            <div className="absolute top-3/4 left-0 w-full h-px bg-gradient-to-r from-transparent via-[var(--secondary)]/25 to-transparent animate-professionalScan-delayed"></div>
-          </div>
-          
-          
-          {/* CSS variable grid pattern */}
-          <div className="absolute inset-0 opacity-8" style={{
-            backgroundImage: `
-              linear-gradient(rgba(0, 224, 255, 0.08) 1px, transparent 1px),
-              linear-gradient(90deg, rgba(0, 224, 255, 0.08) 1px, transparent 1px)
-            `,
-            backgroundSize: '60px 60px',
-            animation: 'professionalGridMove 30s linear infinite'
-          }}></div>
-          
-          {/* CSS variable data streams */}
-          <div className="absolute inset-0 opacity-5">
-            <div className="absolute top-1/5 left-0 w-full h-px bg-gradient-to-r from-transparent via-[var(--teal)]/20 to-transparent animate-dataStream"></div>
-            <div className="absolute top-2/5 left-0 w-full h-px bg-gradient-to-r from-transparent via-[var(--secondary)]/15 to-transparent animate-dataStream-delayed"></div>
-            <div className="absolute top-3/5 left-0 w-full h-px bg-gradient-to-r from-transparent via-[var(--teal)]/15 to-transparent animate-dataStream-slow"></div>
-            <div className="absolute top-4/5 left-0 w-full h-px bg-gradient-to-r from-transparent via-[var(--secondary)]/15 to-transparent animate-dataStream"></div>
-          </div>
-        </div>
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-8 text-white">
-              Contact Us
+    <section
+      id="contact"
+      className="border-t border-slate-800/70 py-24 sm:py-32"
+    >
+      <div className="mx-auto max-w-5xl px-6">
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-5">
+            <p className="font-mono text-xs uppercase tracking-[0.2em] text-emerald-400">
+              02 / Contact
+            </p>
+            <h2 className="mt-4 text-2xl font-medium tracking-tight text-slate-100 sm:text-3xl">
+              Get in touch.
             </h2>
-            <p className="text-lg text-white/80 max-w-3xl mx-auto leading-relaxed">
-              Let&apos;s build something amazing together. From concept to launch, we handle everything so you can focus on what you do best.
+            <p className="mt-4 text-base leading-relaxed text-slate-400">
+              Have a project or technical question in mind? Send a message and
+              I&apos;ll follow up directly.
             </p>
           </div>
-          
-          <div className="modern-card p-8">
-            <div className="max-w-2xl mx-auto">
-              <div className="flex flex-col gap-4" style={{ position: 'relative', zIndex: 2 }}>
 
-                <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4">
-                  <div className="input-group">
-                    <input
-                      type="text"
-                      name="name"
-                      value={formData.name}
-                      onChange={handleInputChange}
-                      placeholder="Name"
-                      className={`terminal-input ${errors.name ? 'error' : ''}`}
-                    />
-                    {errors.name && <span className="field-error">{errors.name}</span>}
-                  </div>
-                  
-                  <div className="input-group">
-                    <input
-                      type="email"
-                      name="email"
-                      value={formData.email}
-                      onChange={handleInputChange}
-                      placeholder="Email"
-                      className={`terminal-input ${errors.email ? 'error' : ''}`}
-                    />
-                    {errors.email && <span className="field-error">{errors.email}</span>}
-                  </div>
-                  
-                  <div className="input-group">
-                    <input
-                      type="tel"
-                      name="phone"
-                      value={formData.phone}
-                      onChange={handleInputChange}
-                      placeholder="Phone"
-                      className={`terminal-input ${errors.phone ? 'error' : ''}`}
-                    />
-                    {errors.phone && <span className="field-error">{errors.phone}</span>}
-                  </div>
-                  
-                  <div className="input-group">
-                    <textarea
-                      name="message"
-                      value={formData.message}
-                      onChange={handleInputChange}
-                      placeholder="Message"
-                      rows={4}
-                      className={`terminal-input ${errors.message ? 'error' : ''}`}
-                    ></textarea>
-                    {errors.message && <span className="field-error">{errors.message}</span>}
-                  </div>
-                  
-                  {!success && detail && (
-                    <div className="p-3 rounded-lg bg-red-500/20 border border-red-500/40 text-red-200 text-sm">
-                      {detail}
-                    </div>
-                  )}
-
-                  <button
-                    type="submit"
-                    disabled={isSubmitting || success}
-                    className="w-full py-4 px-6 rounded-xl font-semibold text-center transition-all duration-300 hover:scale-105 hover:shadow-lg"
-                    style={{
-                      backgroundColor: 'var(--primary)',
-                      color: 'white'
-                    }}
+          <div className="lg:col-span-7">
+            <form
+              onSubmit={handleSubmit}
+              noValidate
+              className="rounded-2xl border border-slate-800/80 bg-[#0e141f]/60 p-6 sm:p-8"
+            >
+              <div className="grid gap-5 sm:grid-cols-2">
+                <div>
+                  <label
+                    htmlFor="contact-name"
+                    className="mb-1.5 block text-xs font-medium text-slate-400"
                   >
-                    {isSubmitting ? (
-                      <span>Processing...</span>
-                    ) : (
-                      <span>Submit</span>
-                    )}
-                  </button>
-                </form>
+                    Name
+                  </label>
+                  <input
+                    id="contact-name"
+                    type="text"
+                    name="name"
+                    autoComplete="name"
+                    value={formData.name}
+                    onChange={handleInputChange}
+                    placeholder="Jane Doe"
+                    aria-invalid={Boolean(errors.name)}
+                    className="slate-input"
+                  />
+                  {errors.name && (
+                    <p className="mt-1.5 text-xs text-red-400">{errors.name}</p>
+                  )}
+                </div>
 
+                <div>
+                  <label
+                    htmlFor="contact-email"
+                    className="mb-1.5 block text-xs font-medium text-slate-400"
+                  >
+                    Email
+                  </label>
+                  <input
+                    id="contact-email"
+                    type="email"
+                    name="email"
+                    autoComplete="email"
+                    value={formData.email}
+                    onChange={handleInputChange}
+                    placeholder="jane@example.com"
+                    aria-invalid={Boolean(errors.email)}
+                    className="slate-input"
+                  />
+                  {errors.email && (
+                    <p className="mt-1.5 text-xs text-red-400">{errors.email}</p>
+                  )}
+                </div>
               </div>
-            </div>
+
+              <div className="mt-5">
+                <label
+                  htmlFor="contact-phone"
+                  className="mb-1.5 block text-xs font-medium text-slate-400"
+                >
+                  Phone
+                </label>
+                <input
+                  id="contact-phone"
+                  type="tel"
+                  name="phone"
+                  autoComplete="tel"
+                  value={formData.phone}
+                  onChange={handleInputChange}
+                  placeholder="(555) 123-4567"
+                  aria-invalid={Boolean(errors.phone)}
+                  className="slate-input"
+                />
+                {errors.phone && (
+                  <p className="mt-1.5 text-xs text-red-400">{errors.phone}</p>
+                )}
+              </div>
+
+              <div className="mt-5">
+                <label
+                  htmlFor="contact-message"
+                  className="mb-1.5 block text-xs font-medium text-slate-400"
+                >
+                  Message
+                </label>
+                <textarea
+                  id="contact-message"
+                  name="message"
+                  rows={4}
+                  value={formData.message}
+                  onChange={handleInputChange}
+                  placeholder="Tell me a bit about what you're working on or need help with..."
+                  aria-invalid={Boolean(errors.message)}
+                  className="slate-input resize-y"
+                />
+                {errors.message && (
+                  <p className="mt-1.5 text-xs text-red-400">
+                    {errors.message}
+                  </p>
+                )}
+              </div>
+
+              {!success && detail && (
+                <div
+                  role="alert"
+                  className="mt-5 rounded-lg border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-300"
+                >
+                  {detail}
+                </div>
+              )}
+
+              <div className="mt-6">
+                <button
+                  type="submit"
+                  disabled={isSubmitting || success}
+                  className="inline-flex w-full items-center justify-center gap-3 rounded-lg bg-slate-100 px-5 py-3 text-sm font-medium text-slate-950 transition-colors hover:bg-emerald-300 disabled:cursor-not-allowed disabled:opacity-60"
+                >
+                  {isSubmitting ? (
+                    <>
+                      <BinaryLogo
+                        variant="mark"
+                        mode="loading"
+                        color="#0f172a"
+                        accentColor="#059669"
+                        interactive={false}
+                        className="w-6"
+                      />
+                      <span>Sending...</span>
+                    </>
+                  ) : (
+                    <span>Send message</span>
+                  )}
+                </button>
+              </div>
+            </form>
           </div>
         </div>
-      </section>
-    </>
+      </div>
+    </section>
   );
-} 
+}

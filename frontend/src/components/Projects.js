@@ -1,197 +1,114 @@
-"use client"
-import { useState, useRef } from 'react';
+const PROJECTS = [
+  {
+    name: "Uncut Mountain Press",
+    domain: "uncutmountainpress.com",
+    url: "https://uncutmountainpress.com/",
+    image: "/ump.png",
+    hero: "/ump-hero.jpg",
+    scrim: "bg-[#080c12]/62 group-hover:bg-[#080c12]/48",
+    role: "Shopify Storefront",
+    description:
+      "Custom Shopify storefront for an Orthodox Christian publisher, showcasing theological texts, translations, and catalog releases.",
+  },
+  {
+    name: "St. John the Divine",
+    domain: "stjohngochurch.org",
+    url: "https://stjohngochurch.org/",
+    image: "/st_john.svg",
+    hero: "/stjohn-hero.jpg",
+    scrim: "bg-[#080c12]/52 group-hover:bg-[#080c12]/38",
+    role: "Parish Website",
+    description:
+      "Content-rich parish website featuring service schedules, event calendars, and community resources.",
+  },
+  {
+    name: "Humble Band",
+    domain: "humble.band",
+    url: "https://humble.band/",
+    image: "/humble.png",
+    hero: "/humble-hero.jpg",
+    scrim: "bg-[#080c12]/52 group-hover:bg-[#080c12]/38",
+    role: "Artist Landing Page",
+    description:
+      "Clean, responsive showcase for a local band highlighting latest releases, upcoming shows, and band story.",
+  },
+];
 
 export default function Projects() {
-  const projects = [
-    {
-      name: "St. John the Divine",
-      url: "https://stjohngochurch.org/",
-      image: "/st_john.svg",
-      description: "A welcoming, content-rich site for a vibrant Orthodox parish, featuring a custom event calendar, FAQs, community resources, and a password-protected admin dashboard for managing content and inquiries.",
-      color: "var(--primary)"
-    },
-    {
-      name: "Cindy O Foundation",
-      url: "https://cindyofoundation.org/",
-      image: "/cof.png",
-      description: "A nonprofit website dedicated to family, community, and helping those in need, featuring event registrations and seamless online donation tools for fundraising.",
-      color: "var(--secondary)"
-    },
-    {
-      name: "Humble Band",
-      url: "https://humble.band/",
-      image: "/humble.png",
-      description: "A modern landing page for a local band, showcasing their latest releases, upcoming gigs, and story.",
-      color: "var(--accent)"
-    }
-  ];
-
-  const [currentSlide, setCurrentSlide] = useState(0);
-  const carouselRef = useRef(null);
-
-  // Carousel navigation
-  const nextSlide = () => {
-    setCurrentSlide((prev) => (prev + 1) % projects.length);
-  };
-
-  const prevSlide = () => {
-    setCurrentSlide((prev) => (prev - 1 + projects.length) % projects.length);
-  };
-
-  // Touch/swipe handling
-  const [touchStart, setTouchStart] = useState(null);
-  const [touchEnd, setTouchEnd] = useState(null);
-
-  const minSwipeDistance = 50;
-
-  const onTouchStart = (e) => {
-    setTouchEnd(null);
-    setTouchStart(e.targetTouches[0].clientX);
-  };
-
-  const onTouchMove = (e) => {
-    setTouchEnd(e.targetTouches[0].clientX);
-  };
-
-  const onTouchEnd = () => {
-    if (!touchStart || !touchEnd) return;
-    const distance = touchStart - touchEnd;
-    const isLeftSwipe = distance > minSwipeDistance;
-    const isRightSwipe = distance < -minSwipeDistance;
-
-    if (isLeftSwipe) {
-      nextSlide();
-    } else if (isRightSwipe) {
-      prevSlide();
-    }
-  };
-
   return (
-    <>
-      <section id="projects" className="relative py-24 professional-section">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-8 relative" style={{
-              background: 'var(--gradient-primary)',
-              WebkitBackgroundClip: 'text',
-              backgroundClip: 'text',
-              color: 'transparent',
-              textShadow: 'var(--glow-primary)'
-            }}>
-              Featured Work
-              <div className="absolute -bottom-2 left-1/2 transform -translate-x-1/2 w-24 h-1 rounded-full" style={{
-                background: 'var(--gradient-primary)',
-                boxShadow: '0 0 20px var(--primary)'
-              }}></div>
-            </h2>
-            <p className="text-lg text-white/80 max-w-3xl mx-auto leading-relaxed">
-              See how we&apos;ve helped businesses transform their online presence with modern, high-performance websites.
-            </p>
-          </div>
-          
-          {/* Desktop Grid - Hidden on Mobile */}
-          <div className="hidden md:grid md:grid-cols-3 gap-8">
-            {projects.map((project, index) => (
-              <a 
-                key={index} 
-                href={project.url} 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="project-card group cursor-pointer transition-all duration-300 hover:scale-105 hover:shadow-xl flex flex-col h-full"
-              >
-                <div className="project-image" style={{ background: `linear-gradient(135deg, ${project.color}, ${project.color}dd)` }}>
-                  <img 
-                    src={project.image} 
-                    alt={`${project.name} logo`}
-                    className="w-full h-full object-contain"
-                  />
-                </div>
-                <h3 className="text-xl font-bold mb-3" style={{ color: project.color }}>{project.name}</h3>
-                <p className="text-white/90 mb-4 leading-relaxed flex-grow">{project.description}</p>
-                <div className="inline-flex items-center gap-2 text-sm font-semibold transition-colors group-hover:text-primary mt-auto" style={{ color: project.color }}>
-                  View Project →
-                </div>
-              </a>
-            ))}
-          </div>
-
-          {/* Mobile Carousel - Hidden on Desktop */}
-          <div className="md:hidden relative">
-            {/* Navigation Arrows */}
-                   <button
-                     onClick={prevSlide}
-                     className="absolute left-1 top-1/2 -translate-y-1/2 z-10 bg-black/50 hover:bg-black/70 text-white p-2 rounded-full transition-all duration-200"
-                     aria-label="Previous project"
-                   >
-                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-                     </svg>
-                   </button>
-
-                   <button
-                     onClick={nextSlide}
-                     className="absolute right-1 top-1/2 -translate-y-1/2 z-10 bg-black/50 hover:bg-black/70 text-white p-2 rounded-full transition-all duration-200"
-                     aria-label="Next project"
-                   >
-                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                     </svg>
-                   </button>
-
-            {/* Carousel */}
-            <div 
-              ref={carouselRef}
-              className="overflow-hidden py-5"
-              onTouchStart={onTouchStart}
-              onTouchMove={onTouchMove}
-              onTouchEnd={onTouchEnd}
-            >
-              <div 
-                className="flex transition-transform duration-300 ease-in-out"
-                style={{ transform: `translateX(-${currentSlide * 100}%)` }}
-              >
-                {projects.map((project, index) => (
-                  <div key={index} className="w-full flex-shrink-0 px-4">
-                    <a 
-                      href={project.url} 
-                      target="_blank" 
-                      rel="noopener noreferrer"
-                      className="project-card group mx-auto max-w-md cursor-pointer transition-all duration-300 hover:scale-105 hover:shadow-xl block flex flex-col h-full"
-                    >
-                      <div className="project-image" style={{ background: `linear-gradient(135deg, ${project.color}, ${project.color}dd)` }}>
-                        <img 
-                          src={project.image} 
-                          alt={`${project.name} logo`}
-                          className="w-full h-full object-contain"
-                        />
-                      </div>
-                      <h3 className="text-xl font-bold mb-3" style={{ color: project.color }}>{project.name}</h3>
-                      <p className="text-white/90 mb-4 leading-relaxed flex-grow">{project.description}</p>
-                      <div className="inline-flex items-center gap-2 text-sm font-semibold transition-colors group-hover:text-primary mt-auto" style={{ color: project.color }}>
-                        View Project →
-                      </div>
-                    </a>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Dots Indicator */}
-            <div className="flex justify-center mt-8 space-x-2">
-              {projects.map((_, idx) => (
-                <button
-                  key={idx}
-                  onClick={() => setCurrentSlide(idx)}
-                  className={`w-3 h-3 rounded-full transition-all duration-200 ${
-                    idx === currentSlide ? 'bg-primary' : 'bg-gray-400'
-                  }`}
-                  aria-label={`Go to project ${idx + 1}`}
-                />
-              ))}
-            </div>
-          </div>
+    <section
+      id="work"
+      className="border-t border-slate-800/70 py-24 sm:py-32"
+    >
+      <div className="mx-auto max-w-5xl px-6">
+        <div>
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-emerald-400">
+            01 / Recent Work
+          </p>
+          <h2 className="mt-4 text-2xl font-medium tracking-tight text-slate-100 sm:text-3xl">
+            Selected projects.
+          </h2>
         </div>
-      </section>
-    </>
+
+        <div className="mt-12 grid gap-6 md:grid-cols-3">
+          {PROJECTS.map((project) => (
+            <a
+              key={project.name}
+              href={project.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex flex-col rounded-2xl border border-slate-800/80 bg-[#0e141f]/70 p-5 transition-all duration-200 hover:border-emerald-400/40 hover:bg-[#111927]"
+            >
+              <div className="relative flex h-44 items-center justify-center overflow-hidden rounded-xl border border-slate-800/80 bg-slate-950 p-6">
+                <img
+                  src={project.hero}
+                  alt=""
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 h-full w-full scale-[1.03] object-cover object-center blur-[1px] transition-all duration-500 ease-out group-hover:scale-110 group-hover:blur-0"
+                />
+                <div
+                  aria-hidden="true"
+                  className={`pointer-events-none absolute inset-0 transition-colors duration-300 ${project.scrim}`}
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#080c12]/80 via-transparent to-[#080c12]/40"
+                />
+                <img
+                  src={project.image}
+                  alt={`${project.name} logo`}
+                  className="relative z-10 max-h-24 w-auto object-contain drop-shadow-[0_6px_18px_rgba(0,0,0,0.75)] transition-transform duration-300 group-hover:scale-105"
+                />
+              </div>
+
+              <div className="mt-5 flex items-start justify-between gap-2">
+                <div>
+                  <h3 className="text-base font-medium text-slate-100 transition-colors group-hover:text-emerald-300">
+                    {project.name}
+                  </h3>
+                  <p className="mt-0.5 font-mono text-xs text-slate-500">
+                    {project.role}
+                  </p>
+                </div>
+                <span
+                  aria-hidden="true"
+                  className="text-slate-500 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-emerald-400"
+                >
+                  &#8599;
+                </span>
+              </div>
+
+              <p className="mt-3 flex-1 text-sm leading-relaxed text-slate-400">
+                {project.description}
+              </p>
+
+              <div className="mt-5 border-t border-slate-800/70 pt-3 font-mono text-xs text-slate-500 transition-colors group-hover:text-slate-300">
+                {project.domain}
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
   );
-} 
+}

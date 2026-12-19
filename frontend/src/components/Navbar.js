@@ -1,149 +1,96 @@
-"use client"
-import { useState } from 'react';
-import { useRouter, usePathname } from 'next/navigation';
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import BinaryLogo from "./BinaryLogo";
+
+const NAV_LINKS = [
+  { label: "Work", id: "work" },
+  { label: "Contact", id: "contact" },
+];
 
 export default function Navbar() {
-  const [open, setOpen] = useState(false);
-  const router = useRouter();
+  const [menuOpen, setMenuOpen] = useState(false);
   const pathname = usePathname();
 
-  // Close menu when overlay is clicked
-  const handleOverlayClick = (e) => {
-    if (e.target === e.currentTarget) setOpen(false);
-  };
-
-  // Navigate to section (works on home page) or navigate to home page with section
-  const scrollToSection = (sectionId) => {
-    if (pathname === '/') {
-      // On home page, scroll to section
-      const element = document.getElementById(sectionId);
-      if (element) {
-        element.scrollIntoView({ 
-          behavior: 'smooth',
-          block: 'start'
-        });
-      }
-    } else {
-      // On other pages, navigate to home page with section
-      router.push(`/#${sectionId}`);
-    }
-    setOpen(false); // Close mobile menu
-  };
+  const hrefFor = (id) => (pathname === "/" ? `#${id}` : `/#${id}`);
 
   return (
-    <nav className="nav-container">
-      <div className="nav-content">
-        {/* Logo */}
-        <button onClick={() => {
-          if (pathname === '/') {
-            scrollToSection('top');
-          } else {
-            router.push('/');
-          }
-        }} className="flex items-center">
-          <img 
-            src="/kritzbitz.svg" 
-            alt="KritzBitz Logo" 
-            style={{ 
-              height: '40px', 
-              width: 'auto' 
-            }} 
+    <header className="sticky top-0 z-50 border-b border-slate-800/70 bg-[#080c12]/80 backdrop-blur-md">
+      <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-6">
+        <Link
+          href={pathname === "/" ? "#top" : "/"}
+          aria-label="Kritz Bitz home"
+          onClick={() => setMenuOpen(false)}
+          className="inline-flex items-center transition-opacity hover:opacity-85"
+        >
+          <BinaryLogo
+            mode="static"
+            color="#f8fafc"
+            accentColor="#34d399"
+            className="h-[18px] w-auto"
           />
-        </button>
-        {/* Desktop Links - Hidden on Mobile */}
-        <div className="hidden md:flex gap-10 items-center">
-          <button onClick={() => scrollToSection('what-we-do')} className="nav-link">WHAT WE DO</button>
-          <button onClick={() => scrollToSection('subscriptions')} className="nav-link">PRICING</button>
-          <button onClick={() => scrollToSection('projects')} className="nav-link">FEATURED WORK</button>
-          <button onClick={() => scrollToSection('contact')} className="nav-link">CONTACT</button>
-        </div>
-        {/* Hamburger/X Toggle Button */}
+        </Link>
+
+        {/* Desktop navigation */}
+        <nav aria-label="Primary" className="hidden items-center gap-8 md:flex">
+          {NAV_LINKS.map((item) => (
+            <Link
+              key={item.id}
+              href={hrefFor(item.id)}
+              className="text-sm text-slate-400 transition-colors hover:text-slate-100"
+            >
+              {item.label}
+            </Link>
+          ))}
+        </nav>
+
+        {/* Mobile menu toggle */}
         <button
-          className="md:hidden flex flex-col justify-center items-center w-10 h-10 relative z-[60]"
-          onClick={() => setOpen(!open)}
-          aria-label={open ? "Close menu" : "Open menu"}
+          type="button"
+          onClick={() => setMenuOpen((prev) => !prev)}
+          aria-expanded={menuOpen}
+          aria-label={menuOpen ? "Close menu" : "Open menu"}
+          className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-800 text-slate-300 transition-colors hover:border-slate-700 hover:text-white md:hidden"
         >
-          <span
-            className={`block w-6 h-0.5 bg-white mb-1.5 transition-all duration-300 ease-in-out ${open ? 'rotate-45 translate-y-2' : ''}`}
-          ></span>
-          <span
-            className={`block w-6 h-0.5 bg-white mb-1.5 transition-all duration-300 ease-in-out ${open ? 'opacity-0' : ''}`}
-          ></span>
-          <span
-            className={`block w-6 h-0.5 bg-white transition-all duration-300 ease-in-out ${open ? '-rotate-45 -translate-y-2' : ''}`}
-          ></span>
+          <svg
+            className="h-4 w-4"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.75"
+            strokeLinecap="round"
+          >
+            {menuOpen ? (
+              <path d="M6 6l12 12M18 6L6 18" />
+            ) : (
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            )}
+          </svg>
         </button>
       </div>
-      {/* Mobile Menu & Overlay */}
-      <div
-        className={`fixed inset-0 z-[70] transition-all duration-300 ${open ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'}`}
-      >
-        {/* Dark Background Overlay */}
-        <div 
-          className="absolute inset-0 bg-black/50"
-          onClick={handleOverlayClick}
-        ></div>
-      
-        {/* Mobile Menu Panel */}
-        <div 
-          className={`fixed top-16 right-0 w-80 h-[calc(100vh-4rem)] flex flex-col z-[80] transition-transform duration-300 ease-in-out ${open ? 'translate-x-0' : 'translate-x-full'}`}
-          onClick={(e) => e.stopPropagation()}
+
+      {/* Mobile navigation */}
+      {menuOpen && (
+        <nav
+          aria-label="Mobile primary"
+          className="border-t border-slate-800/70 bg-[#080c12]/95 px-6 py-4 md:hidden"
         >
-          {/* Header - Black Full Opacity */}
-          <div className="bg-black p-6 pt-6 border-b border-gray-700">
-            <div className="flex items-center justify-center">
-              <button onClick={() => {
-                if (pathname === '/') {
-                  scrollToSection('top');
-                } else {
-                  router.push('/');
-                }
-              }}>
-                <img 
-                  src="/dankey-kb.svg" 
-                  alt="KritzBitz Logo" 
-                  style={{ height: '100px', width: 'auto' }} 
-                />
-              </button>
-            </div>
+          <div className="flex flex-col gap-3">
+            {NAV_LINKS.map((item) => (
+              <Link
+                key={item.id}
+                href={hrefFor(item.id)}
+                onClick={() => setMenuOpen(false)}
+                className="py-1.5 text-sm text-slate-300 transition-colors hover:text-emerald-400"
+              >
+                {item.label}
+              </Link>
+            ))}
           </div>
-          
-          {/* Navigation Links - Black 75% Opacity */}
-          <div className="bg-black/75 p-6 flex-1 min-h-0">
-            <button 
-              onClick={() => scrollToSection('what-we-do')}
-              className="block w-full text-lg font-bold text-white active:text-white active:bg-blue-500 px-4 py-4 rounded-lg mb-3 transition-all duration-200" 
-            >
-              What We Do
-            </button>
-            <button 
-              onClick={() => scrollToSection('subscriptions')}
-              className="block w-full text-lg font-bold text-white active:text-white active:bg-green-500 px-4 py-4 rounded-lg mb-3 transition-all duration-200" 
-            >
-              Pricing
-            </button>
-            <button 
-              onClick={() => scrollToSection('projects')}
-              className="block w-full text-lg font-bold text-white active:text-white active:bg-pink-500 px-4 py-4 rounded-lg mb-3 transition-all duration-200" 
-            >
-              Featured Work
-            </button>
-            <button 
-              onClick={() => scrollToSection('contact')}
-              className="block w-full text-lg font-bold text-white active:text-white active:bg-purple-500 px-4 py-4 rounded-lg mb-3 transition-all duration-200" 
-            >
-              Contact
-            </button>
-          </div>
-          
-          {/* Footer - Black 75% Opacity */}
-          <div className="bg-black/75 p-6 text-center">
-            <div className="text-white text-sm font-medium">
-              Est. 2025
-            </div>
-          </div>
-        </div>
-      </div>
-    </nav>
+        </nav>
+      )}
+    </header>
   );
-} 
+}
