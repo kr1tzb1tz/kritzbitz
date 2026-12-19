@@ -153,6 +153,7 @@ export default function BinaryLogo({
   amplitude,
   speed = 1,
   interactive = true,
+  replayOnHover = false,
   replayKey = 0,
   className = "w-full h-auto",
   ariaLabel = "kritzbitz",
@@ -168,6 +169,7 @@ export default function BinaryLogo({
     y: layout.height / 2,
   });
   const animStartRef = useRef(null);
+  const lastHoverTriggerRef = useRef(0);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -791,6 +793,41 @@ export default function BinaryLogo({
     };
   };
 
+  const triggerModeAnimation = (coords) => {
+    const now = performance.now();
+    if (effectiveMode === "explode") {
+      explodeOriginRef.current = coords;
+      animStartRef.current = now;
+    } else if (
+      effectiveMode === "fly-in" ||
+      effectiveMode === "matrix" ||
+      effectiveMode === "bounce"
+    ) {
+      animStartRef.current = now;
+    } else {
+      pulseRef.current = {
+        active: true,
+        x: coords.x,
+        y: coords.y,
+        startTime: now,
+      };
+    }
+  };
+
+  const handlePointerEnter = (e) => {
+    if (!interactive || effectiveMode === "static" || effectiveMode === "loading") {
+      return;
+    }
+    const coords = toLogicalCoords(e);
+    pointerRef.current = { active: true, x: coords.x, y: coords.y };
+    if (!replayOnHover) return;
+
+    const now = performance.now();
+    if (now - lastHoverTriggerRef.current < 700) return;
+    lastHoverTriggerRef.current = now;
+    triggerModeAnimation(coords);
+  };
+
   const handlePointerMove = (e) => {
     if (!interactive || effectiveMode === "static" || effectiveMode === "loading") {
       return;
@@ -807,24 +844,7 @@ export default function BinaryLogo({
     if (!interactive || effectiveMode === "static" || effectiveMode === "loading") {
       return;
     }
-    const coords = toLogicalCoords(e);
-    if (effectiveMode === "explode") {
-      explodeOriginRef.current = coords;
-      animStartRef.current = performance.now();
-    } else if (
-      effectiveMode === "fly-in" ||
-      effectiveMode === "matrix" ||
-      effectiveMode === "bounce"
-    ) {
-      animStartRef.current = performance.now();
-    } else {
-      pulseRef.current = {
-        active: true,
-        x: coords.x,
-        y: coords.y,
-        startTime: performance.now(),
-      };
-    }
+    triggerModeAnimation(toLogicalCoords(e));
   };
 
   if (effectiveMode === "static") {
@@ -847,6 +867,7 @@ export default function BinaryLogo({
       className={`relative select-none ${
         interactive && effectiveMode !== "loading" ? "cursor-pointer" : ""
       } ${className}`}
+      onPointerEnter={handlePointerEnter}
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
       onClick={handleClick}

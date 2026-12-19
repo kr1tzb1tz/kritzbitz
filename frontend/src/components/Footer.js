@@ -42,7 +42,7 @@ export default function Footer() {
           <BinaryLogo
             mode={logoMode}
             replayKey={replayKey + inViewReplay}
-            amplitude={3.2}
+            replayOnHover
             color="#e2e8f0"
             accentColor="#34d399"
             className="w-28"

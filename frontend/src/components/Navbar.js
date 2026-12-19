@@ -33,7 +33,7 @@ export default function Navbar() {
             variant="mark"
             mode={logoMode}
             replayKey={replayKey}
-            amplitude={3.2}
+            replayOnHover
             color="#f8fafc"
             accentColor="#34d399"
             className="w-7"
