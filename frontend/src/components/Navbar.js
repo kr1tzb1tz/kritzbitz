@@ -4,17 +4,21 @@ import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import BinaryLogo from "./BinaryLogo";
+import { useLogoMode } from "./LogoModeProvider";
 
 const NAV_LINKS = [
-  { label: "Work", id: "work" },
+  { label: "Projects", id: "work" },
+  { label: "About", href: "/about" },
   { label: "Contact", id: "contact" },
 ];
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const pathname = usePathname();
+  const { logoMode, replayKey } = useLogoMode();
 
-  const hrefFor = (id) => (pathname === "/" ? `#${id}` : `/#${id}`);
+  const hrefFor = (item) =>
+    item.href ? item.href : pathname === "/" ? `#${item.id}` : `/#${item.id}`;
 
   return (
     <header className="sticky top-0 z-50 border-b border-slate-800/70 bg-[#080c12]/80 backdrop-blur-md">
@@ -26,24 +30,35 @@ export default function Navbar() {
           className="inline-flex items-center transition-opacity hover:opacity-85"
         >
           <BinaryLogo
-            mode="static"
+            variant="mark"
+            mode={logoMode}
+            replayKey={replayKey}
+            amplitude={3.2}
             color="#f8fafc"
             accentColor="#34d399"
-            className="h-[18px] w-auto"
+            className="w-7"
+            ariaLabel="Kritz Bitz"
           />
         </Link>
 
         {/* Desktop navigation */}
         <nav aria-label="Primary" className="hidden items-center gap-8 md:flex">
-          {NAV_LINKS.map((item) => (
-            <Link
-              key={item.id}
-              href={hrefFor(item.id)}
-              className="text-sm text-slate-400 transition-colors hover:text-slate-100"
-            >
-              {item.label}
-            </Link>
-          ))}
+          {NAV_LINKS.map((item) => {
+            const active = item.href && pathname === item.href;
+            return (
+              <Link
+                key={item.label}
+                href={hrefFor(item)}
+                className={`text-sm transition-colors ${
+                  active
+                    ? "text-emerald-400"
+                    : "text-slate-400 hover:text-slate-100"
+                }`}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
         </nav>
 
         {/* Mobile menu toggle */}
@@ -78,16 +93,23 @@ export default function Navbar() {
           className="border-t border-slate-800/70 bg-[#080c12]/95 px-6 py-4 md:hidden"
         >
           <div className="flex flex-col gap-3">
-            {NAV_LINKS.map((item) => (
-              <Link
-                key={item.id}
-                href={hrefFor(item.id)}
-                onClick={() => setMenuOpen(false)}
-                className="py-1.5 text-sm text-slate-300 transition-colors hover:text-emerald-400"
-              >
-                {item.label}
-              </Link>
-            ))}
+            {NAV_LINKS.map((item) => {
+              const active = item.href && pathname === item.href;
+              return (
+                <Link
+                  key={item.label}
+                  href={hrefFor(item)}
+                  onClick={() => setMenuOpen(false)}
+                  className={`py-1.5 text-sm transition-colors ${
+                    active
+                      ? "text-emerald-400"
+                      : "text-slate-300 hover:text-emerald-400"
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
           </div>
         </nav>
       )}

@@ -43,7 +43,7 @@ export default function Projects() {
       <div className="mx-auto max-w-5xl px-6">
         <div>
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-emerald-400">
-            01 / Recent Work
+            01 / Featured Work
           </p>
           <h2 className="mt-4 text-2xl font-medium tracking-tight text-slate-100 sm:text-3xl">
             Selected projects.

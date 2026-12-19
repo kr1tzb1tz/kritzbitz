@@ -113,7 +113,7 @@ function StaticBinarySvg({
                 height={9.6}
                 rx={3.4}
                 stroke={stroke}
-                strokeWidth={1.85}
+                strokeWidth={variant === "mark" ? 2.5 : 1.85}
               />
             );
           }
@@ -122,7 +122,7 @@ function StaticBinarySvg({
               key={cell.index}
               d={`M ${cell.x + 2.9} ${cell.y + 3.1} L ${cell.x + 5.1} ${cell.y + 1.3} L ${cell.x + 5.1} ${cell.y + 10.6} M ${cell.x + 2.8} ${cell.y + 10.6} L ${cell.x + 7.4} ${cell.y + 10.6}`}
               stroke={stroke}
-              strokeWidth={1.85}
+              strokeWidth={variant === "mark" ? 2.5 : 1.85}
               strokeLinecap="round"
               strokeLinejoin="round"
             />
@@ -197,8 +197,8 @@ export default function BinaryLogo({
 
   const effectiveMode = prefersReducedMotion ? "static" : mode;
   // Generous canvas bleed so flying, raining, and big explosions never clip harshly
-  const bleedX = variant === "mark" ? 12 : 340;
-  const bleedY = variant === "mark" ? 16 : 230;
+  const bleedX = variant === "mark" ? 110 : 340;
+  const bleedY = variant === "mark" ? 95 : 230;
   const logicalWidth = layout.width + bleedX * 2;
   const logicalHeight = layout.height + bleedY * 2;
 
@@ -751,7 +751,7 @@ export default function BinaryLogo({
           bleedY + cell.y + st.dy,
           renderBit,
           stroke,
-          1.85
+          variant === "mark" ? 2.5 : 1.85
         );
       }
 

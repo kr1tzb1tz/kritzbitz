@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
 import BinaryLogo from "./BinaryLogo";
+import { useLogoMode } from "./LogoModeProvider";
 
 const LOGO_MODES = [
   { id: "wave", label: "wave", hint: "Move cursor or click logo to ripple" },
@@ -13,15 +13,13 @@ const LOGO_MODES = [
 ];
 
 export default function Hero() {
-  const [logoMode, setLogoMode] = useState("wave");
-  const [replayKey, setReplayKey] = useState(0);
+  const { logoMode, replayKey, setLogoMode } = useLogoMode();
 
   const activeMeta =
     LOGO_MODES.find((m) => m.id === logoMode) || LOGO_MODES[0];
 
   const handleModeChange = (nextMode) => {
     setLogoMode(nextMode);
-    setReplayKey((k) => k + 1);
   };
 
   return (
@@ -68,20 +66,20 @@ export default function Hero() {
             href="#work"
             className="inline-flex items-center gap-2 rounded-lg border border-slate-800 bg-slate-900/50 px-5 py-2.5 text-sm font-medium text-slate-300 transition-colors hover:border-slate-700 hover:text-white"
           >
-            Recent work
+            Featured work
           </a>
         </div>
       </div>
 
       {/* Subtle binary logo mode bar */}
-      <div className="relative z-10 mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-3 border-t border-slate-800/50 px-6 py-4 text-[11px] font-mono text-slate-500">
-        <span className="hidden sm:inline">{activeMeta.hint}</span>
+      <div className="relative z-10 mx-auto flex w-full max-w-5xl items-center justify-center border-t border-slate-800/50 px-6 py-4 text-[11px] font-mono text-slate-500 md:justify-between">
+        <span className="hidden md:inline">{activeMeta.hint}</span>
         <div
-          className="flex flex-wrap items-center gap-1"
+          className="grid w-full grid-cols-3 gap-1 rounded-lg border border-slate-800/70 bg-slate-900/40 p-1 sm:flex sm:w-auto sm:items-center sm:gap-1 sm:border-0 sm:bg-transparent sm:p-0"
           role="group"
           aria-label="Logo animation mode"
         >
-          <span className="mr-1 text-slate-600">mode:</span>
+          <span className="mr-1 hidden text-slate-600 sm:inline">mode:</span>
           {LOGO_MODES.map((m) => {
             const active = logoMode === m.id;
             return (
@@ -89,7 +87,7 @@ export default function Hero() {
                 key={m.id}
                 type="button"
                 onClick={() => handleModeChange(m.id)}
-                className={`rounded px-2 py-0.5 transition-colors ${
+                className={`rounded-md px-2 py-1.5 text-center transition-colors sm:rounded sm:py-0.5 ${
                   active
                     ? "bg-emerald-500/15 text-emerald-300"
                     : "text-slate-500 hover:text-slate-300"
