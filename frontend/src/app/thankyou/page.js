@@ -2,7 +2,7 @@ import Link from "next/link";
 import BinaryLogo from "@/components/BinaryLogo";
 
 export const metadata = {
-  title: "Thank You — Kritz Bitz",
+  title: "kritzbitz - thank you",
 };
 
 export default function ThankYou() {

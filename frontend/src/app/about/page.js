@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 export const metadata = {
-  title: "About — Kritz Bitz",
+  title: "kritzbitz - about",
   description:
     "Noah Kritz — Orthodox Christian, family man, security researcher.",
 };

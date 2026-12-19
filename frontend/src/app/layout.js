@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
-  title: "Kritz Bitz — Software & Security Engineering",
+  title: "kritzbitz - home",
   description:
     "01000011 01101000 01110010 01101001 01110011 01110100 00100000 01101001 01110011 00100000 01001011 01101001 01101110 01100111",
   icons: {
