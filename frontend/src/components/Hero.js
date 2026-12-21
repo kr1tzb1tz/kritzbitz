@@ -51,7 +51,7 @@ export default function Hero() {
         </div>
 
         <p className="mt-10 max-w-xl text-base leading-relaxed text-slate-400 sm:text-lg">
-          Software, security, and custom technical solutions.
+          Software, security, and technical consulting.
         </p>
 
         <div className="mt-10 flex flex-wrap items-center gap-4">
